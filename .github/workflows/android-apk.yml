@@ -15,8 +15,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Verify source ZIP
+        run: |
+          ls -lah
+          test -f Hisab_Kotak_Source_GitHub_Build_Fixed.zip
+
       - name: Extract source ZIP
-        run: unzip -q Hisab_Kotak_Source_GitHub_Build.zip -d .
+        run: unzip -q Hisab_Kotak_Source_GitHub_Build_Fixed.zip -d .
 
       - name: Locate project
         run: |
